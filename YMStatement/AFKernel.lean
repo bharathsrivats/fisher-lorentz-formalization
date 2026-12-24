@@ -7,7 +7,9 @@ Clay (Jaffe-Witten, section 4, clay_ym.txt lines 267-271) asks that correlation 
 asymptotic freedom and perturbative renormalization at short distances. For the renormalised Lagrangian density `Tr F²` (dimension 4) the leading-log
 prediction for the connected two-point kernel is `K(x) ~ c / (‖x‖⁸ (log ‖x‖)²)`, `c > 0`.
 
-Derivation chain (sound inference, not a literature quotation): the trace-anomaly combination
+Derivation chain (inference; the momentum-space form is in arXiv:1304.6409, eqs. 2.28 to
+2.43, see also arXiv:1609.06298 and arXiv:1202.1169; it holds for the invariant operator and, up to
+a constant, for `tr F²` at a fixed scale): the trace-anomaly combination
 `(β(g)/g) F²` is renormalisation-group invariant; its tree-level two-point function is
 `∝ dim G / ‖x‖⁸`; evaluating at the running coupling `ḡ²(1/‖x‖) ≈ 1/(2 b₀ log(1/‖x‖))` and using
 `β(g)/g ≈ -b₀ g²` gives `(b₀ ḡ²)² ≈ 1/(4 (log ‖x‖)²)`, with `b₀` cancelling. Any fixed

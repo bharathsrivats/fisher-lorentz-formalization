@@ -289,7 +289,9 @@ a statement about distances.
 
 ### `Hemisphere.lean`: where the conformal factor comes from
 
-The factor `4γ²` is classical in substance: the Bures metric is one quarter of the
+The conformal identity is due to P. Lévay (*J. Phys. A* 37 (2004) 1821-1841,
+[arXiv:quant-ph/0306115](https://arxiv.org/abs/quant-ph/0306115), eq. (87)). The factor
+`4γ²` is also classical in substance: the Bures metric is one quarter of the
 round hemisphere metric (Uhlmann 1992; Hübner 1992), and the Beltrami-Klein metric
 is that round metric divided by the squared height (Cannon, Floyd, Kenyon, Parry,
 *Hyperbolic Geometry*, MSRI Publ. 31 (1997), §7). This module proves both facts in

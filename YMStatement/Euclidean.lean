@@ -9,8 +9,10 @@ Clay (Jaffe-Witten, section 4, clay_ym.txt lines 279-280) requires axiomatic pro
 strong as Streater-Wightman [45] and Osterwalder-Schrader [35] (CMP 31 (1973), CMP 42 (1975)).
 
 The Schwinger functions of the Yang-Mills Lagrangian density `Tr F²` have two-point singularity
-`~ ‖x‖⁻⁸ (log ‖x‖)⁻²`, which is not locally integrable in four dimensions. They are therefore NOT
-moments of a probability measure on `𝒮'(ℝ⁴)`, and we follow OS I in taking `S n` to be a
+`~ ‖x‖⁻⁸ (log ‖x‖)⁻²`, which is not locally integrable in four dimensions. Their values at
+separate points therefore do not determine them at coincident points, where contact terms are scheme
+dependent. (This does not rule out a measure on `𝒮'(ℝ⁴)`; whether one exists for these moments is
+not known.) We follow OS I in taking `S n` to be a
 distribution on `°𝒮(ℝ^{4n})`, test functions vanishing with all derivatives at coincident points.
 `S n` is a function on all test functions, but every axiom below constrains it only on `°𝒮`
 (or on `𝒮₊ ⊂ °𝒮`), so values at other test functions are irrelevant.
@@ -200,10 +202,12 @@ theorem trivialSchwinger_not_hasFiniteMass : ¬ HasFiniteMass trivialSchwinger :
 
 /-- `S` does not change when one block of arguments is translated along `v`: the defining
 property of a lower-dimensional model extended trivially along `v` (for a two-dimensional model,
-along a whole 2-plane, which always contains a spatial direction). -/
+along a whole 2-plane, which always contains a spatial direction). For `v` with `time v = 0`, and
+tested on ordered positive-time inputs only. -/
 def IsInvariantAlong (S : SchwingerFamily) (v : E4) : Prop :=
-  ∀ (n m : ℕ) (F : TestFn n) (G : TestFn m) (lam : ℝ),
-    S (n + m) (tensor F (translateTest (lam • v) G)) = S (n + m) (tensor F G)
+  ∀ (n m : ℕ) (F : TestFn n) (G : TestFn m), IsOrderedPositiveTime F → IsOrderedPositiveTime G →
+    ∀ lam : ℝ, S (n + m) (tensor (thetaStar F) (translateTest (lam • v) G)) =
+      S (n + m) (tensor (thetaStar F) G)
 
 /-- **Anti-toy T2 (two-dimensional models).** A theory satisfying the cluster axiom that is
 invariant along a nonzero spatial direction factorises, so it has `m = ∞`. -/
@@ -216,7 +220,7 @@ theorem not_hasFiniteMass_of_invariantAlong {S : SchwingerFamily} (hOS : Satisfi
     have hlim := hOS.cluster k l (F k) (F l) v (hF k) (hF l) hv0 hv
     have hconst : (fun lam : ℝ => S (k + l) (tensor (thetaStar (F k)) (translateTest (lam • v) (F l))))
         = fun _ => S (k + l) (tensor (thetaStar (F k)) (F l)) :=
-      funext fun lam => hinv k l _ _ lam
+      funext fun lam => hinv k l (F k) (F l) (hF k) (hF l) lam
     rw [hconst] at hlim
     exact tendsto_nhds_unique tendsto_const_nhds hlim
   have key : osForm S F F = osLeftVacuum S F * osRightVacuum S F := by
