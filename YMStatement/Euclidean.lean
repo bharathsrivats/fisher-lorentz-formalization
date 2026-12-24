@@ -200,10 +200,10 @@ theorem trivialSchwinger_not_hasFiniteMass : ¬ HasFiniteMass trivialSchwinger :
     by_cases hk : (k : ℕ) = 0 <;> by_cases hl : (l : ℕ) = 0 <;> simp [hk, hl]
   linarith
 
-/-- `S` does not change when one block of arguments is translated along `v`: the defining
-property of a lower-dimensional model extended trivially along `v` (for a two-dimensional model,
-along a whole 2-plane, which always contains a spatial direction). For `v` with `time v = 0`, and
-tested on ordered positive-time inputs only. -/
+/-- `S` does not change when the second block of arguments is translated along `v`, tested only on
+`tensor (thetaStar F) G` with `F` and `G` ordered positive-time. A lower-dimensional model extended
+trivially along a spatial `v` has this property. The definition does not require `time v = 0`; the
+theorems that use it assume it. -/
 def IsInvariantAlong (S : SchwingerFamily) (v : E4) : Prop :=
   ∀ (n m : ℕ) (F : TestFn n) (G : TestFn m), IsOrderedPositiveTime F → IsOrderedPositiveTime G →
     ∀ lam : ℝ, S (n + m) (tensor (thetaStar F) (translateTest (lam • v) G)) =

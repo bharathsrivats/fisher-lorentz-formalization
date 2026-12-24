@@ -106,7 +106,7 @@ either direction: it is weaker in field content and stronger in fixing the Wilso
 found that a generalised free field with spectral density `s² / log² s` appears to meet every clause
 except the lattice clause, so all gauge-theoretic content comes from that clause alone
 (`YMReview/GFFEscape.lean` checks the kernel-level part; the Osterwalder-Schrader and gap clauses for
-that field are not checked in Lean). `IsInvariantAlong` ranges over test functions it should not.
+that field are not checked in Lean).
 It has not been proposed to any statement collection. Nothing here proves anything about the
 problem.
 
@@ -289,7 +289,7 @@ a statement about distances.
 
 ### `Hemisphere.lean`: where the conformal factor comes from
 
-The conformal identity is due to P. Lévay (*J. Phys. A* 37 (2004) 1821-1841,
+The conformal identity is already in P. Lévay (*J. Phys. A* 37 (2004) 1821-1841,
 [arXiv:quant-ph/0306115](https://arxiv.org/abs/quant-ph/0306115), eq. (87)). The factor
 `4γ²` is also classical in substance: the Bures metric is one quarter of the
 round hemisphere metric (Uhlmann 1992; Hübner 1992), and the Beltrami-Klein metric

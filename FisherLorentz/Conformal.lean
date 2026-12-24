@@ -9,7 +9,7 @@ Formalisation of the central geometric theorem of
 
     ds²_BK = 4 γ²(r) · ds²_Bures      on the open Bloch ball.
 
-Prior work: the identity itself is due to P. Lévay, J. Phys. A 37 (2004) 1821-1841,
+Prior work: the identity itself is already in P. Lévay, J. Phys. A 37 (2004) 1821-1841,
 arXiv:quant-ph/0306115, eq. (87), where it is written in the rapidity coordinate
 `r = tanh β`. The paper above reads the factor as Fisher information. See also
 `FisherLorentz.Hemisphere` for the classical route.
